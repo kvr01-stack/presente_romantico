@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#24131d">
+  <title>K ♡ MF — 18 Anos & Natal da Maria Fernanda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+  <!-- 1. TELA DE ENTRADA: K ♡ MF -->
+  <section class="gate" id="gateScreen">
+    <div class="gate-card">
+      <img class="char char-woodstock-fly remove-white" src="/ppersonagens/woodstock-voando(3).png" alt="Woodstock voando">
+      <div class="eyebrow">18 Anos • Natal • Nossa História</div>
+      <div class="monogram"> ? <span class="pulse-heart">♡</span> ??</div>
+      <p class="gate-desc">Digite nossas iniciais para abrir a sua surpresa especial</p>
+
+      <form id="unlockForm" class="gate-form" autocomplete="off">
+        <div class="inputs-row">
+          <input type="text" id="inputInitial1" maxlength="2" placeholder="?" aria-label="Primeira inicial" required>
+          <span class="heart-sep">♡</span>
+          <input type="text" id="inputInitial2" maxlength="3" placeholder="??" aria-label="Segundas iniciais" required>
+        </div>
+        <p id="gateError" class="gate-error" aria-live="polite"></p>
+        <button type="submit" class="btn">Desbloquear carta ✨</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div class="site hidden" id="mainSite">
+    <header class="hero" id="inicio">
+      <article class="letter reveal-letter">
+        <img class="char char-woodstock-stand" src="/ppersonagens/passarinho(4).png" alt="Woodstock">
+        <div class="eyebrow">19 de Dezembro • 18 Anos & Natal
+        </div>
+        <h1>Para você, <span>Maria Fernanda</span> ♡</h1>
+        <p>
+          Dezembro já seria especial só pelo Natal, mas o dia 19 torna esse mês o mais bonito do ano:
+          o dia em que você completa 18 anos. Desde aquele 15 de fevereiro na escola, meus dias
+          ganharam mais cor, meus sorrisos ficaram mais fáceis e cada momento ao seu lado, Nanda,
+          se tornou inesquecível.
+        </p>
+        <p>
+          Preparei esse cantinho só nosso para celebrar a mulher incrível que você está se tornando,
+          o nosso Natal e tudo o que já construímos juntos. Cada pergunta, foto e palavra aqui tem
+          um pedacinho do meu coração.
+        </p>
+        <p class="signature">Com todo o meu amor, Kaíque ♡</p>
+        <button class="btn" onclick="document.querySelector('#quiz').scrollIntoView({behavior:'smooth'})">
+          Começar nossa surpresa <span>♡</span>
+        </button>
+      </article>
+    </header>
+
+    <main>
+      <!-- 2. QUIZ (5 PERGUNTAS) -->
+      <section id="quiz">
+        <div class="section-head">
+          <div class="eyebrow">Só nós dois</div>
+          <h2>Vamos testar sua memória? 💗</h2>
+          <p>Um quiz de 5 perguntas sobre você e a nossa história. Quero ver se a Nanda acerta tudo!</p>
+        </div>
+        <div class="panel quiz">
+          <div class="progress"><div id="progressBar"></div></div>
+          <div id="quizContent">
+            <img class="char char-snoopy-quiz remove-white" src="/ppersonagens/snoopy-cupido(1).png" alt="Snoopy Cupido">
+            <p class="question" id="questionText"></p>
+            <div class="answers" id="answers"></div>
+            <div class="quiz-foot">
+              <span id="questionNumber"></span>
+              <button class="btn" id="nextQuestion" disabled>Próxima pergunta</button>
+            </div>
+          </div>
+          <div id="quizResult" class="hidden" style="text-align:center">
+            <div style="font-size:2.8rem; margin-bottom:8px;">🥰</div>
+            <h3 style="font-size:1.85rem; margin:0 0 10px;">Você é a minha lembrança favorita!</h3>
+            <p id="scoreText" style="color:var(--muted); line-height:1.7; margin-bottom:20px;"></p>
+            <button class="btn secondary" onclick="restartQuiz()">Jogar novamente</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GALERIA COM 10 FOTOS -->
+      <section id="historia">
+        <div class="section-head">
+          <div class="eyebrow">Nossos capítulos</div>
+          <h2>10 momentos da nossa história</h2>
+          <p>De todos os registros que a vida poderia guardar, meus favoritos são aqueles em que estamos juntos.</p>
+        </div>
+        <div class="gallery-wrap">
+          <div class="photo-frame" id="photoFrame">
+            <img id="slideImage" src="fotos/foto-01.jpg" alt="Nossa lembrança">
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <div>
+                <strong>Coloque nossa foto aqui ♡</strong>
+                Substitua <code>fotos/foto-01.jpg</code> pela imagem correspondente.
+              </div>
+            </div>
+            <span class="photo-badge" id="photoCounter">1 / 10</span>
+          </div>
+          <div class="photo-caption">
+            <h3 id="slideTitle">Onde tudo começou</h3>
+            <p id="slideText">Escreva aqui uma legenda contando o que esse momento significa para vocês.</p>
+          </div>
+          <div class="gallery-controls">
+            <button class="btn secondary icon-btn" id="prevSlide" aria-label="Foto anterior">←</button>
+            <div class="dots" id="dots"></div>
+            <button class="btn secondary icon-btn" id="nextSlide" aria-label="Próxima foto">→</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CONTADOR (DESDE 15/02/2024) -->
+      <section id="tempo">
+        <div class="section-head">
+          <div class="eyebrow">Desde 15 de fevereiro de 2024</div>
+          <h2>Nosso tempo juntinhos ⏳</h2>
+          <p>O tempo passa, você faz 18 anos, e eu continuo escolhendo você todos os dias, Maria.</p>
+        </div>
+        <div class="panel">
+          <div class="counter-grid">
+            <div class="counter"><strong id="years">0</strong><span>anos</span></div>
+            <div class="counter"><strong id="days">0</strong><span>dias</span></div>
+            <div class="counter"><strong id="hours">0</strong><span>horas</span></div>
+            <div class="counter"><strong id="minutes">0</strong><span>minutos</span></div>
+          </div>
+          <img class="char char-snoopy-flowers remove-white" src="/ppersonagens/snoopy-flores(2).png" alt="Snoopy com flores">
+          <p class="since">Nossa história começou em <strong>15/02/2024</strong> — e ainda quero viver uma vida inteira ao seu lado. ♡</p>
+        </div>
+      </section>
+
+      <!-- 6. ABRA QUANDO… -->
+      <section id="abracos">
+        <div class="section-head">
+          <div class="eyebrow">Toque para abrir cada carta</div>
+          <h2>Abra quando… 💌</h2>
+          <p>Clique em um cartão para revelar um abraço meu guardado especialmente para cada momento, Nanda.</p>
+        </div>
+        <div class="hug-grid" id="hugGrid">
+          <article class="hug-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="hug-front">
+              <div class="emoji">🥺</div>
+              <h3>Estiver triste ou ansiosa</h3>
+              <span class="tap-hint">Toque para ler 💌</span>
+            </div>
+            <div class="hug-back">
+              <h3>Estiver triste ou ansiosa</h3>
+              <p>Respira, Maria. Você não precisa carregar o mundo nas costas nem ter todas as respostas agora. Queria te dar um abraço bem apertado e lembrar que você é forte, capaz e nunca está sozinha. Estou sempre com você. ♡</p>
+            </div>
+          </article>
+
+          <article class="hug-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="hug-front">
+              <div class="emoji">🌷</div>
+              <h3>Estiver feliz</h3>
+              <span class="tap-hint">Toque para ler 💌</span>
+            </div>
+            <div class="hug-back">
+              <h3>Estiver feliz</h3>
+              <p>Seu sorriso é uma das minhas coisas favoritas no mundo! Aproveita muito esse momento, comemora cada conquista e nunca diminua a sua felicidade. Eu amo ver você brilhar, Nanda.</p>
+            </div>
+          </article>
+
+          <article class="hug-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="hug-front">
+              <div class="emoji">💭</div>
+              <h3>Estiver com saudades</h3>
+              <span class="tap-hint">Toque para ler 💌</span>
+            </div>
+            <div class="hug-back">
+              <h3>Estiver com saudades</h3>
+              <p>Fecha os olhos e imagina meu abraço. A distância pode até separar nossos caminhos por um instante, mas nunca muda o carinho enorme que sinto por você. Logo estaremos juntinhos.</p>
+            </div>
+          </article>
+
+          <article class="hug-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="hug-front">
+              <div class="emoji">😤</div>
+              <h3>Estiver brava comigo</h3>
+              <span class="tap-hint">Toque para ler 💌</span>
+            </div>
+            <div class="hug-back">
+              <h3>Estiver brava comigo</h3>
+              <p>Eu posso errar, mas quero sempre aprender a cuidar melhor de nós. Quando estiver pronta, vamos conversar com carinho. Você e o que sente importam muito para mim.</p>
+            </div>
+          </article>
+
+          <article class="hug-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="hug-front">
+              <div class="emoji">🌙</div>
+              <h3>Não conseguir dormir</h3>
+              <span class="tap-hint">Toque para ler 💌</span>
+            </div>
+            <div class="hug-back">
+              <h3>Não conseguir dormir</h3>
+              <p>Que seus pensamentos sobre o futuro fiquem leves e seu coração tranquilo. Queria estar aí para te desejar boa noite, fazer carinho e dizer baixinho o quanto eu te amo.</p>
+            </div>
+          </article>
+
+          <article class="hug-card" tabindex="0" role="button" aria-expanded="false">
+            <div class="hug-front">
+              <div class="emoji">✨</div>
+              <h3>Precisar se lembrar</h3>
+              <span class="tap-hint">Toque para ler 💌</span>
+            </div>
+            <div class="hug-back">
+              <h3>Precisar se lembrar</h3>
+              <p>Você é amada. É especial. É suficiente. Nenhuma prova, resultado ou fase define o tamanho do seu valor, meu bem. Eu tenho muito orgulho de você.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. ANIVERSÁRIO DE 18 ANOS & NATAL: ENVELOPE INTERATIVO -->
+      <section class="ending" id="natal">
+        <div class="eyebrow">19/12 • 18 Anos & Feliz Natal</div>
+        <h2>Parabéns pelos seus 18 anos & Feliz Natal, Maria! 🎂🎄</h2>
+        <p class="ending-sub">Toque no lacre do envelope abaixo para abrir a sua carta especial.</p>
+
+        <div class="envelope-stage" id="envelopeStage">
+          <div class="envelope" id="christmasEnvelope" role="button" tabindex="0" aria-label="Abrir envelope de aniversário e Natal">
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket"></div>
+            <div class="wax-seal" id="waxSeal">K♡MF</div>
+            <div class="envelope-hint">Clique para abrir</div>
+          </div>
+
+          <article class="christmas-letter" id="christmasLetter">
+            <img class="char char-snoopy-heart" src="/ppersonagens/snoopy(5).png" alt="Snoopy com coração">
+            <div class="eyebrow" style="color:var(--pink-dark)">Para Maria Fernanda, com amor</div>
+            <h3>Feliz 18 anos e Feliz Natal, Nanda! ❤️</h3>
+            <p>
+              Hoje eu celebro em dobro: a vida da mulher incrível que completa 18 anos no dia 19 de dezembro
+              e o privilégio de passar mais um Natal ao seu lado. Olhar para você crescendo, sonhando e
+              construindo o seu caminho me enche de orgulho.
+            </p>
+            <p>
+              Eu estou torcendo com todas as minhas forças e orando para que, se Deus quiser, você conquiste
+              a sua vaga na faculdade e realize cada plano seu. Mas quero que você guarde uma certeza no coração:
+              <strong>se entrar, eu vou comemorar cada passo com você; e se não entrar agora, está tudo bem também —
+              eu continuo aqui, segurando a sua mão, te apoiando em cada tentativa e em cada recomeço.</strong>
+            </p>
+            <p>
+              Obrigado por estar na minha vida desde 15/02/2024 e tornar meus dias muito mais felizes.
+              Que os seus 18 anos sejam leves, abençoados e cheios de amor. Eu te amo muito, Maria Fernanda!
+            </p>
+            <p class="signature">Para sempre ao seu lado, Kaíque ♡</p>
+            <div style="margin-top:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn secondary" id="closeEnvelopeBtn">Fechar envelope</button>
+              <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Voltar ao começo ♡</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer>Feito com todo carinho por Kaíque, especialmente para Maria Fernanda. ♡</footer>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
