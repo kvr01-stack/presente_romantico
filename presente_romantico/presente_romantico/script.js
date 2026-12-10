@@ -31,18 +31,18 @@ const quizQuestions = [
   }
 ];
 
-// Carrossel preparado para 9 fotos (fotos/foto-01.jpg até fotos/foto-09.jpg)
+// Carrossel preparado para 10 fotos (fotos/foto01.jpg até fotos/foto09.jpg)
 const memories = [
-  { src: "fotos/foto-01.jpg", title: "15/02/2024 — Onde tudo começou", text: "O dia em que nossos caminhos se cruzaram na escola e tudo mudou para melhor." },
-  { src: "fotos/foto-02.jpg", title: "02/03/2024 — Nosso primeiro encontro", text: "O friozinho na barriga e a certeza de que eu queria viver muitos outros momentos com você." },
-  { src: "fotos/foto-03.jpg", title: "Nossos sorrisos favoritos", text: "Escreva aqui o que aconteceu nesse dia especial." },
-  { src: "fotos/foto-04.jpg", title: "Um dia inesquecível", text: "Cada detalhe ao seu lado vira uma memória que eu guardo com carinho." },
-  { src: "fotos/foto-05.jpg", title: "Meu lugar favorito no mundo", text: "Não importa onde a gente esteja, se eu estiver com você já é o melhor lugar." },
-  { src: "fotos/foto-06.jpg", title: "Nossas risadas", text: "Obrigado por tornar até os dias comuns tão leves e divertidos." },
-  { src: "fotos/foto-07.jpg", title: "Crescendo juntos", text: "Cada capítulo nosso fica ainda mais bonito com o passar do tempo." },
-  { src: "fotos/foto-08.jpg", title: "Sintonia perfeita", text: "Um registro de nós dois sendo exatamente quem somos juntos." },
-  { src: "fotos/foto-09.jpg", title: "18 anos da Maria Fernanda ♡", text: "Celebrando sua nova fase, seus sonhos e tudo que ainda vamos viver lado a lado." },
-  { src: "fotos/foto-10.jpg", title: "TÍTULO DA FOTO 10", text: "Escreva aqui a legenda especial dessa décima foto." }
+  { src: "fotos/foto01.jpg", title: "15/02/2024 — Onde tudo começou", text: "O dia em que nossos caminhos se cruzaram na escola e tudo mudou para melhor." },
+  { src: "fotos/foto02.jpg", title: "02/03/2024 — Nosso primeiro encontro", text: "O friozinho na barriga e a certeza de que eu queria viver muitos outros momentos com você." },
+  { src: "fotos/foto03.jpg", title: "Nossos sorrisos favoritos", text: "Escreva aqui o que aconteceu nesse dia especial." },
+  { src: "fotos/foto04.jpg", title: "Um dia inesquecível", text: "Cada detalhe ao seu lado vira uma memória que eu guardo com carinho." },
+  { src: "fotos/foto05.jpg", title: "Meu lugar favorito no mundo", text: "Não importa onde a gente esteja, se eu estiver com você já é o melhor lugar." },
+  { src: "fotos/foto06.jpg", title: "Nossas risadas", text: "Obrigado por tornar até os dias comuns tão leves e divertidos." },
+  { src: "fotos/foto07.jpg", title: "Crescendo juntos", text: "Cada capítulo nosso fica ainda mais bonito com o passar do tempo." },
+  { src: "fotos/foto08.jpg", title: "Sintonia perfeita", text: "Um registro de nós dois sendo exatamente quem somos juntos." },
+  { src: "fotos/foto09.jpg", title: "18 anos da Maria Fernanda ♡", text: "Celebrando sua nova fase, seus sonhos e tudo que ainda vamos viver lado a lado." },
+  { src: "fotos/foto10.jpg", title: "TÍTULO DA FOTO 10", text: "Escreva aqui a legenda especial dessa décima foto." }
 ];
 // ===================================================================
 
